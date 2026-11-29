@@ -7,6 +7,8 @@
 #include <timers.h>
 #include <semphr.h>
 
+#include "SEGGER_SYSVIEW.h"
+
 void blink_thread(void *argument);
 void hello_world_thread(void *argument);
 void notified_thread(void *argument);
@@ -19,10 +21,11 @@ void main() {
 
     HAL_Init();
 
+
     xTaskCreate(
         blink_thread,     // called function
         "blink_task",     // human readable name
-        64,               // stack size
+        256,               // stack size
         NULL,             // task function parameter (void*)
         1,                // task priority
         NULL              // task handler
@@ -31,7 +34,7 @@ void main() {
     xTaskCreate(
         hello_world_thread,     // called function
         "hello_task",           // human readable name
-        128,                    // stack size
+        256,                    // stack size
         NULL,                   // task function parameter (void*)
         1,                      // task priority
         NULL                    // task handler
@@ -40,7 +43,7 @@ void main() {
     xTaskCreate(
         notified_thread,        // called function
         "notified_task",        // human readable name
-        128,                    // stack size
+        256,                    // stack size
         NULL,                   // task function parameter (void*)
         2,                      // task priority
         NULL                    // task handler
@@ -60,6 +63,9 @@ void main() {
     );
 
     semaphore = xSemaphoreCreateBinary();
+
+    SEGGER_SYSVIEW_Conf();
+   // SEGGER_SYSVIEW_Start();
 
     vTaskStartScheduler();
 

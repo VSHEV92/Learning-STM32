@@ -60,11 +60,17 @@ objdump: $(EXECUTABLE_NAME)
 run: $(EXECUTABLE_NAME)
 	gdb-multiarch $(EXECUTABLE_NAME) -x gdbinit_load $(GDB_COMMANS)
 
+run_jlink: $(EXECUTABLE_NAME)
+	gdb-multiarch $(EXECUTABLE_NAME) -x gdbinit_jlink_load $(GDB_COMMANS)
+
 connect: $(EXECUTABLE_NAME)
 	gdb-multiarch $(EXECUTABLE_NAME) -x gdbinit_connect
 
 flash: clean third_party objdump
 	openocd -f interface/stlink.cfg -f target/stm32f0x.cfg -c "program $(EXECUTABLE_NAME) verify reset exit"
+
+flash_jlink: clean third_party objdump
+	openocd -f interface/jlink.cfg -c "transport select swd" -f target/stm32f0x.cfg -c "program $(EXECUTABLE_NAME) verify reset exit"
 
 size: $(EXECUTABLE_NAME)
 	# MAP file as HTML
@@ -94,7 +100,9 @@ third_party:
 	cd third_party; git clone https://github.com/STMicroelectronics/cmsis-device-f0.git
 	cd third_party; git clone https://github.com/STMicroelectronics/stm32f0xx-hal-driver.git
 	cd third_party; git clone https://github.com/FreeRTOS/FreeRTOS-Kernel.git
-	
+	cd third_party; git clone https://github.com/SEGGERMicro/SystemView.git
+	cd third_party; git clone https://github.com/SEGGERMicro/RTT.git
+
 
 .PHONY: clean objdump run flash
 

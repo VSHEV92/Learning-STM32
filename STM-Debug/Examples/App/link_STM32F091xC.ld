@@ -50,7 +50,7 @@ __RAM_SIZE = 32K;
     <o1> Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
   </h>
   -----------------------------------------------------------------------------*/
-__STACK_SIZE = 0x00000400;
+__STACK_SIZE = 2K;
 __HEAP_SIZE  = 1K;
 
 /*

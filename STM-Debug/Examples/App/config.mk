@@ -3,6 +3,8 @@ MCU := STM32F091xC
 
 #OPT := Release 
 
+include systemview.mk
+
 # Sources
 SRC += main.c
 SRC += it.c

@@ -9,6 +9,8 @@ extern TIM_HandleTypeDef htim14;
 
 extern SemaphoreHandle_t semaphore;
 
+volatile U32 SEGGER_SYSVIEW_TickCnt_CM0 = 0;
+
 void TIM2_IRQHandler(void) {
     HAL_TIM_IRQHandler(&htim2);
 }
@@ -24,6 +26,7 @@ void TIM14_IRQHandler(void) {
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM2) {
         HAL_IncTick();
+        SEGGER_SYSVIEW_TickCnt_CM0++;
     }
 }
 
