@@ -1,29 +1,37 @@
-cmake_minimum_required(VERSION 3.14) 
-project(STM32-v7M LANGUAGES C) 
+cmake_minimum_required(VERSION 4.2) 
 
-# Clone Dependences
-include(FetchContent) 
+if(NOT DEFINED EXAMPLE)
+    message(FATAL_ERROR "EXAMPLE is not defined")
+endif()
 
-set(THIRD_PARTY
-    cmsis|main|https://github.com/ARM-software/CMSIS_6.git
-	cmsis-device|master|https://github.com/STMicroelectronics/cmsis-device-f0.git
-	stm-hal|master|https://github.com/STMicroelectronics/stm32f0xx-hal-driver.git
-	freertos|main|https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+# Toolchain
+set(CMAKE_TOOLCHAIN_FILE 
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/toolchain.cmake"
 )
 
-foreach(entry IN LISTS THIRD_PARTY) 
-    string(REPLACE "|" ";" fields "${entry}") 
-    list(GET fields 0 name)
-    list(GET fields 1 tag) 
-    list(GET fields 2 url) 
+# Dependences
+set(THIRD_PARTY
+    "cmsis|main|https://github.com/ARM-software/CMSIS_6.git"
+    "cmsis-device|master|https://github.com/STMicroelectronics/cmsis-device-h7.git"
+    "stm-hal|master|https://github.com/STMicroelectronics/stm32h7xx-hal-driver.git"
+)
 
-    FetchContent_Declare( 
-        ${name} GIT_REPOSITORY ${url} 
-        GIT_TAG ${tag}
-        GIT_SHALLOW ON
-        SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/${name}
-    ) 
+set(TARGET firmware)
 
-    FetchContent_Populate(${name})
-endforeach()
 
+
+project(STM32-NUCLEO-H755ZI LANGUAGES C ASM) 
+
+
+add_executable(${TARGET} "")
+add_subdirectory(${EXAMPLE})
+
+
+include(cmake/third_party.cmake)
+fetch_third_party(${THIRD_PARTY})
+
+include(cmake/config.cmake)
+configure_target(${TARGET})
+
+include(cmake/debug.cmake)
+add_debug_target(${TARGET})

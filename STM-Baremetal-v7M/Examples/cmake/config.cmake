@@ -1,0 +1,44 @@
+include_guard(GLOBAL)
+
+function(configure_target target_name)
+    target_sources("${target_name}" PRIVATE
+        "${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Source/Templates/gcc/startup_stm32h755xx.s"
+        "${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Source/Templates/system_stm32h7xx.c"
+    )
+
+    target_include_directories("${target_name}" PRIVATE
+        "${CMAKE_SOURCE_DIR}/third_party/cmsis/CMSIS/Core/Include"
+        "${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Include"
+    )
+
+    target_compile_definitions("${target_name}" PRIVATE
+        STM32H755xx
+        CORE_CM7
+    )
+
+    set(MCU_FLAGS
+        -mcpu=cortex-m7
+        -mthumb
+        -mfloat-abi=hard
+        -mfpu=fpv4-sp-d16
+    )
+
+    target_compile_options("${target_name}" PRIVATE
+        ${MCU_FLAGS}
+        -ffunction-sections
+        -fdata-sections
+        -Wall
+        -Werror
+        $<$<CONFIG:Debug>:-Og -g3>
+        $<$<CONFIG:Release>:-Os>
+    )
+
+    target_link_options("${target_name}" PRIVATE
+        ${MCU_FLAGS}
+        "-T${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Source/Templates/gcc/linker/stm32h755xx_flash_CM7.ld"
+        --specs=nano.specs
+        --specs=nosys.specs
+        -Wl,--gc-sections
+        "-Wl,-Map=${CMAKE_BINARY_DIR}/${target_name}.map"
+    )
+endfunction()
