@@ -36,8 +36,8 @@ configure_target(${TARGET})
 include(cmake/flash.cmake)
 add_flash_target(${TARGET})
 
-include(cmake/debug.cmake)
-add_debug_target(${TARGET})
-
 include(cmake/monitor.cmake)
-add_monitor_target("/dev/ttyACM0"  9600)
+add_monitor_target("/dev/ttyACM0" 9600)
+
+include(cmake/debug.cmake)
+create_debug_script(${TARGET})
