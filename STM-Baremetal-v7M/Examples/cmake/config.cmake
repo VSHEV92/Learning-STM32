@@ -7,6 +7,7 @@ function(configure_target target_name)
         "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal.c"
         "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_cortex.c"
         "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_rcc.c"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_rcc_ex.c"
         "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_gpio.c"
         "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_dma.c"
     )

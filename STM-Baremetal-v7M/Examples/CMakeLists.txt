@@ -38,3 +38,6 @@ add_flash_target(${TARGET})
 
 include(cmake/debug.cmake)
 add_debug_target(${TARGET})
+
+include(cmake/monitor.cmake)
+add_monitor_target("/dev/ttyACM0"  9600)
