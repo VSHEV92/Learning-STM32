@@ -33,5 +33,8 @@ fetch_third_party(${THIRD_PARTY})
 include(cmake/config.cmake)
 configure_target(${TARGET})
 
+include(cmake/flash.cmake)
+add_flash_target(${TARGET})
+
 include(cmake/debug.cmake)
 add_debug_target(${TARGET})

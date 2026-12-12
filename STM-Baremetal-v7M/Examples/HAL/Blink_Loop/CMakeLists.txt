@@ -4,6 +4,8 @@ endif()
 
 target_sources(${TARGET} PRIVATE
     main.c
+    msp.c
+    it.c
 )
 
 target_include_directories(${TARGET} PRIVATE

@@ -4,16 +4,24 @@ function(configure_target target_name)
     target_sources("${target_name}" PRIVATE
         "${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Source/Templates/gcc/startup_stm32h755xx.s"
         "${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Source/Templates/system_stm32h7xx.c"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal.c"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_cortex.c"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_rcc.c"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_gpio.c"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Src/stm32h7xx_hal_dma.c"
     )
 
     target_include_directories("${target_name}" PRIVATE
+        "${CMAKE_SOURCE_DIR}"
         "${CMAKE_SOURCE_DIR}/third_party/cmsis/CMSIS/Core/Include"
         "${CMAKE_SOURCE_DIR}/third_party/cmsis-device/Include"
+        "${CMAKE_SOURCE_DIR}/third_party/stm-hal/Inc"
     )
 
     target_compile_definitions("${target_name}" PRIVATE
         STM32H755xx
         CORE_CM7
+        USE_HAL_DRIVER
     )
 
     set(MCU_FLAGS
